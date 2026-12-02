@@ -54,21 +54,20 @@ def find_distance(u: str, v:str) -> int:
     if distance_out <= 0:
         distance_out = 6 + distance_out
 
-    print(distance_out)
-
     return distance_out
+
+def total_distance(instructions: str):
+    distance: int = 0
+    for i in range(0, len(instructions)):
+        distance += find_distance(instructions[i - 1], instructions[i])
+    return distance
 
 def main():
     file = open(File, "r")
     content: str = file.read()
     file.close()
 
-    distance: int = 0
-
-    for i in range(0, len(content)):
-        distance += find_distance(content[i - 1], content[i])
-
-    print(distance)
+    print(total_distance(content))
 
 
 main()
