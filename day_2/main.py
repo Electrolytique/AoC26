@@ -62,12 +62,31 @@ def total_distance(instructions: str):
         distance += find_distance(instructions[i - 1], instructions[i])
     return distance
 
+def sort_directions(content):
+    sorted_content = sorted(content, key=letter_to_number, reverse=True)
+    sorted_content = ''.join(sorted_content)
+    new_sorted_content = ""
+    rs = ""
+    for letter in sorted_content:
+        if letter == 'r':
+            rs += 'r'
+        else:
+            new_sorted_content += letter
+    new_sorted_content = rs + new_sorted_content
+    return new_sorted_content
+
 def main():
     file = open(File, "r")
     content: str = file.read()
     file.close()
 
     print(total_distance(content))
+
+    new_sorted_content = sort_directions(content)
+
+    print(total_distance(new_sorted_content))
+
+
 
 
 main()
