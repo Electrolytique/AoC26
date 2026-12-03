@@ -13,6 +13,7 @@ Dependencies: sys
 """
 import sys
 from pathlib import Path
+from collections import Counter
 
 try:
     if len(sys.argv) == 2:
@@ -57,8 +58,8 @@ def find_distance(u: str, v:str) -> int:
     return distance_out
 
 def total_distance(instructions: str):
-    distance: int = 0
-    for i in range(0, len(instructions)):
+    distance: int = find_distance('r', instructions[0])
+    for i in range(1, len(instructions)):
         distance += find_distance(instructions[i - 1], instructions[i])
     return distance
 
@@ -77,7 +78,7 @@ def sort_directions(content):
 
 def main():
     file = open(File, "r")
-    content: str = file.read()
+    content: str = file.read().rstrip("\n")
     file.close()
 
     print(total_distance(content))
@@ -85,8 +86,5 @@ def main():
     new_sorted_content = sort_directions(content)
 
     print(total_distance(new_sorted_content))
-
-
-
 
 main()
