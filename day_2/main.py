@@ -13,7 +13,6 @@ Dependencies: sys
 """
 import sys
 from pathlib import Path
-from collections import Counter
 
 try:
     if len(sys.argv) == 2:
